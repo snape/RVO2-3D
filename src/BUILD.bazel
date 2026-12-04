@@ -126,12 +126,6 @@ cc_library(
             "/W4",
         ],
         "//conditions:default": [],
-    }) + select({
-        "//conditions:linux_opt": [
-            "-U_FORTIFY_SOURCE",
-            "-D_FORTIFY_SOURCE=3",
-        ],
-        "//conditions:default": [],
     }),
     linkopts = select({
         "@platforms//os:linux": [
@@ -143,6 +137,7 @@ cc_library(
         "//conditions:default": [],
     }),
     local_defines = select({
+        "//conditions:linux_opt": ["_FORTIFY_SOURCE=3"],
         "//conditions:macos_opt": ["_FORTIFY_SOURCE=3"],
         "@platforms//os:windows": ["RVO3D_EXPORTS"],
         "//conditions:default": [],

@@ -36,13 +36,20 @@ build --incompatible_default_to_explicit_init_py=true
 build --remote_upload_local_results=false
 build --sandbox_default_allow_network=false
 
+build:alpine --@rules_python//python/config_settings:py_linux_libc=musl
+build:alpine --platforms=@zig_sdk//libc_aware/platform:linux_amd64_musl
+
+build:linux --dynamic_mode=off
 build:linux --force_pic=true
+build:linux --repo_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=1
+build:linux --sandbox_add_mount_pair=/tmp
 
-build:macos --apple_generate_dsym=true
-build:macos --apple_crosstool_top=@local_config_apple_cc//:toolchain
-build:macos --apple_platform_type=macos
+build:macos --dynamic_mode=off
 build:macos --force_pic=true
+build:macos --repo_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=1
+build:macos --sandbox_add_mount_pair=/var/tmp
 
+build:windows --extra_toolchains=@local_config_cc//:all
 build:windows --linkopt=/IGNORE:4315
 
 common --enable_platform_specific_config=true

@@ -92,14 +92,9 @@ cc_test(
             "/W4",
         ],
         "//conditions:default": [],
-    }) + select({
-        "//conditions:linux_opt": [
-            "-U_FORTIFY_SOURCE",
-            "-D_FORTIFY_SOURCE=3",
-        ],
-        "//conditions:default": [],
     }),
     defines = ["RVO3D_OUTPUT_TIME_AND_POSITIONS=0"] + select({
+        "//conditions:linux_opt": ["_FORTIFY_SOURCE=3"],
         "//conditions:macos_opt": ["_FORTIFY_SOURCE=3"],
         "//conditions:default": [],
     }),

@@ -39,20 +39,30 @@ module(
     version = "1.1.0",
 )
 
-bazel_dep(
-    name = "apple_support",
-    version = "2.13.0",
-    dev_dependency = True,
-    repo_name = "build_bazel_apple_support",
-)
+bazel_dep(name = "hermetic_cc_toolchain", version = "4.3.0", dev_dependency = True)
 
-apple_cc_configure = use_extension(
-    "@build_bazel_apple_support//crosstool:setup.bzl",
-    "apple_cc_configure_extension",
+hermetic_cc_toolchain = use_extension(
+    "@hermetic_cc_toolchain//toolchain:ext.bzl",
+    "toolchains",
+    dev_dependency = True,
 )
-use_repo(apple_cc_configure, "local_config_apple_cc")
+use_repo(hermetic_cc_toolchain, "zig_sdk")
+
+register_toolchains(
+    "@zig_sdk//libc_aware/toolchain:all",
+    "@zig_sdk//toolchain:all",
+    dev_dependency = True,
+)
 
 bazel_dep(name = "rules_cc", version = "0.2.29")
+
+cc_configure = use_extension(
+    "@rules_cc//cc:extensions.bzl",
+    "cc_configure_extension",
+    dev_dependency = True,
+)
+use_repo(cc_configure, "local_config_cc", "local_config_cc_toolchains")
+
 bazel_dep(name = "rules_license", version = "1.0.0")
 
 bazel_dep(name = "rules_python", version = "2.5.2", dev_dependency = True)
