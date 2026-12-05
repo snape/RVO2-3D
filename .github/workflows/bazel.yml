@@ -65,9 +65,8 @@ jobs:
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
           dnf install -q -y \
             ca-certificates \
-            gcc-c++ \
             git \
-            python3 \
+            glibc-devel \
             wget \
             which
           wget --tries=4 --waitretry=15 --retry-on-http-error=429,500,502,503,504 \
@@ -83,7 +82,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - name: cache bazel
+      - name: cache
         uses: actions/cache@v6.1.0
         with:
           path: |
@@ -94,10 +93,50 @@ jobs:
       - name: build test package
         run: |
           bazel test \
+            --copt=-Werror \
             --features=treat_warnings_as_errors \
             --flaky_test_attempts=3 \
             ...
         shell: bash
+
+  bazel-alpine:
+    name: bazel alpine linux amd64
+    runs-on: ubuntu-latest
+    container: alpine:3
+    timeout-minutes: 30
+    steps:
+      - name: setup
+        id: setup
+        run: |
+          echo "https://dl-cdn.alpinelinux.org/alpine/edge/testing" \
+            >> /etc/apk/repositories
+          apk add --no-cache \
+            bazel \
+            ca-certificates \
+            git \
+            tar
+          . /etc/os-release
+          echo "os=${ID}-${VERSION_ID}" >> "$GITHUB_OUTPUT"
+        shell: sh
+      - name: checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/.cache/bazel
+          key: ${{ runner.os }}-${{ runner.arch }}-${{ steps.setup.outputs.os }}-bazel-${{ hashFiles('.bazelversion', '.bazelrc', 'MODULE.bazel', '**/*.bazel', '**/*.bzl') }}  # yamllint disable-line rule:line-length
+          restore-keys: ${{ runner.os }}-${{ runner.arch }}-${{ steps.setup.outputs.os }}-bazel-  # yamllint disable-line rule:line-length
+      - name: build test package
+        run: |
+          bazel test \
+            --config=alpine \
+            --copt=-Werror \
+            --features=treat_warnings_as_errors \
+            --flaky_test_attempts=3 \
+            ...
+        shell: sh
 
   bazel-arch:
     name: bazel arch linux amd64
@@ -110,9 +149,7 @@ jobs:
         run: |
           pacman --needed --noconfirm --noprogressbar -S -u -y \
             ca-certificates \
-            gcc \
             git \
-            python \
             wget \
             which
           wget --tries=4 --waitretry=15 --retry-on-http-error=429,500,502,503,504 \
@@ -128,7 +165,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - name: cache bazel
+      - name: cache
         uses: actions/cache@v6.1.0
         with:
           path: |
@@ -139,6 +176,7 @@ jobs:
       - name: build test package
         run: |
           bazel test \
+            --copt=-Werror \
             --features=treat_warnings_as_errors \
             --flaky_test_attempts=3 \
             ...
@@ -156,9 +194,8 @@ jobs:
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
           dnf install -q -y \
             ca-certificates \
-            gcc-c++ \
             git \
-            python3 \
+            glibc-devel \
             wget \
             which
           wget --tries=4 --waitretry=15 --retry-on-http-error=429,500,502,503,504 \
@@ -174,7 +211,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - name: cache bazel
+      - name: cache
         uses: actions/cache@v6.1.0
         with:
           path: |
@@ -185,6 +222,7 @@ jobs:
       - name: build test package
         run: |
           bazel test \
+            --copt=-Werror \
             --features=treat_warnings_as_errors \
             --flaky_test_attempts=3 \
             ...
@@ -211,7 +249,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - name: cache bazel
+      - name: cache
         uses: actions/cache@v6.1.0
         with:
           path: |
@@ -223,6 +261,7 @@ jobs:
       - name: build test package
         run: |
           bazel test \
+            --copt=-Werror \
             --features=treat_warnings_as_errors \
             --flaky_test_attempts=3 \
             ...
@@ -240,9 +279,8 @@ jobs:
           zypper -n -q ref || (sleep 15; zypper -n -q ref)
           zypper -n -q in --no-recommends \
             ca-certificates \
-            gcc-c++ \
             git \
-            python3 \
+            glibc-devel \
             wget \
             which
           wget --tries=4 --waitretry=15 --retry-on-http-error=429,500,502,503,504 \
@@ -258,7 +296,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - name: cache bazel
+      - name: cache
         uses: actions/cache@v6.1.0
         with:
           path: |
@@ -269,6 +307,7 @@ jobs:
       - name: build test package
         run: |
           bazel test \
+            --copt=-Werror \
             --features=treat_warnings_as_errors \
             --flaky_test_attempts=3 \
             ...
@@ -290,7 +329,6 @@ jobs:
             ca-certificates \
             g++ \
             git \
-            python-is-python3 \
             wget
           wget --tries=4 --waitretry=15 --retry-on-http-error=429,500,502,503,504 \
             -q \
@@ -307,7 +345,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - name: cache bazel
+      - name: cache
         uses: actions/cache@v6.1.0
         with:
           path: |
@@ -318,6 +356,7 @@ jobs:
       - name: build test package
         run: |
           bazel test \
+            --copt=-Werror \
             --features=treat_warnings_as_errors \
             --flaky_test_attempts=3 \
             ...
@@ -339,7 +378,6 @@ jobs:
             ca-certificates \
             g++ \
             git \
-            python-is-python3 \
             wget
           wget --tries=4 --waitretry=15 --retry-on-http-error=429,500,502,503,504 \
             -q \
@@ -356,7 +394,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - name: cache bazel
+      - name: cache
         uses: actions/cache@v6.1.0
         with:
           path: |
@@ -367,6 +405,7 @@ jobs:
       - name: build test package
         run: |
           bazel test \
+            --copt=-Werror \
             --features=treat_warnings_as_errors \
             --flaky_test_attempts=3 \
             ...
@@ -434,7 +473,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - name: cache bazel
+      - name: cache
         uses: actions/cache@v6.1.0
         with:
           path: |
@@ -513,7 +552,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - name: cache bazel
+      - name: cache
         uses: actions/cache@v6.1.0
         with:
           path: |
