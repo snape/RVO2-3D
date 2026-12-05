@@ -62,7 +62,6 @@ jobs:
       - name: setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf upgrade -q -y
           dnf install -q -y \
             ca-certificates \
             cmake \
@@ -76,8 +75,6 @@ jobs:
             rpm-build
           dnf config-manager --set-enabled crb
           dnf install -q -y doxygen
-          dnf clean all
-          rm -rf /var/cache/yum
         shell: bash
       - name: checkout
         uses: actions/checkout@v7.0.1
@@ -113,7 +110,6 @@ jobs:
     steps:
       - name: setup
         run: |
-          apk upgrade -q --no-cache || (sleep 15; apk upgrade -q --no-cache)
           (apk add -q --no-cache \
             ca-certificates \
             cmake \
@@ -175,9 +171,6 @@ jobs:
             graphviz \
             make \
             pkgconf
-          rm -rf \
-            /var/cache/pacman/pkg/* \
-            /var/lib/pacman/sync/*
         shell: bash
       - name: checkout
         uses: actions/checkout@v7.0.1
@@ -214,7 +207,6 @@ jobs:
       - name: setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf upgrade -q -y
           dnf install -q -y \
             ca-certificates \
             cmake \
@@ -226,8 +218,6 @@ jobs:
             make \
             pkgconf-pkg-config \
             rpm-build
-          dnf clean all
-          rm -rf /var/cache/yum
         shell: bash
       - name: checkout
         uses: actions/checkout@v7.0.1
@@ -309,7 +299,6 @@ jobs:
       - name: setup
         run: |
           zypper -n -q ref || (sleep 15; zypper -n -q ref)
-          zypper -n -q up
           zypper -n -q in --no-recommends \
             ca-certificates \
             cmake \
@@ -320,7 +309,6 @@ jobs:
             make \
             pkgconf \
             rpm-build
-          zypper -n -q cc -a
         shell: bash
       - name: checkout
         uses: actions/checkout@v7.0.1
@@ -359,8 +347,6 @@ jobs:
           apt-get -qq -o APT::Acquire::Retries=4 update \
             || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 update)
           apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
-            upgrade
-          apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
               --no-install-recommends install \
             ca-certificates \
             cmake \
@@ -372,8 +358,6 @@ jobs:
             graphviz \
             make \
             pkgconf
-          apt-get -qq -o Dpkg::Use-Pty=0 autoremove
-          rm -rf /var/lib/apt/lists/*
         env:
           DEBIAN_FRONTEND: noninteractive
         shell: bash
@@ -414,8 +398,6 @@ jobs:
           apt-get -qq -o APT::Acquire::Retries=4 update \
             || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 update)
           apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
-            upgrade
-          apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
               --no-install-recommends install \
             ca-certificates \
             cmake \
@@ -427,8 +409,6 @@ jobs:
             graphviz \
             make \
             pkgconf
-          apt-get -qq -o Dpkg::Use-Pty=0 autoremove
-          rm -rf /var/lib/apt/lists/*
         env:
           DEBIAN_FRONTEND: noninteractive
         shell: bash
@@ -483,8 +463,6 @@ jobs:
             llvm \
             make \
             pkgconf
-          apt-get -qq -o Dpkg::Use-Pty=0 autoremove
-          rm -rf /var/lib/apt/lists/*
         env:
           DEBIAN_FRONTEND: noninteractive
         shell: bash
@@ -540,8 +518,6 @@ jobs:
             llvm \
             make \
             pkgconf
-          apt-get -qq -o Dpkg::Use-Pty=0 autoremove
-          rm -rf /var/lib/apt/lists/*
         env:
           DEBIAN_FRONTEND: noninteractive
         shell: bash
