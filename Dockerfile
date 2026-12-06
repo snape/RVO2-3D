@@ -73,7 +73,6 @@ RUN export DEBIAN_FRONTEND=noninteractive \
     gcovr \
     graphviz \
     iwyu \
-    jsonlint \
     lldb \
     make \
     markdownlint \
