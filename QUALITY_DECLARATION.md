@@ -200,7 +200,7 @@ directory. License compliance is verified by the `reuse` pre-commit hook.
 Copyright is held by the University of North Carolina at Chapel Hill. All
 source files include the SPDX copyright notice:
 
-```
+```text
 SPDX-FileCopyrightText: 2008 University of North Carolina at Chapel Hill
 ```
 
