@@ -67,6 +67,12 @@ repos:
       - id: codespell
         name: codespell
 
+  - repo: https://github.com/cpplint/cpplint
+    rev: 2.0.2
+    hooks:
+      - id: cpplint
+        name: cpplint
+
   - repo: https://github.com/hadolint/hadolint
     rev: v2.15.1
     hooks:
@@ -78,6 +84,13 @@ repos:
     hooks:
       - id: markdownlint
         name: markdownlint
+
+  - repo: https://github.com/pre-commit/mirrors-clang-format
+    rev: v23.1.5
+    hooks:
+      - id: clang-format
+        name: clang-format
+        types_or: [c, c++, json]
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0

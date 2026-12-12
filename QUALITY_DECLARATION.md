@@ -131,6 +131,8 @@ and on a daily schedule:
 - [`.github/workflows/check-jsonschema.yml`](.github/workflows/check-jsonschema.yml):
   validates [`compose.yaml`](compose.yaml) and [`renovate.json`](renovate.json)
   against their respective schemas.
+- [`.github/workflows/clang-format.yml`](.github/workflows/clang-format.yml):
+  enforces code formatting via clang-format.
 - [`.github/workflows/cmake.yml`](.github/workflows/cmake.yml): builds and tests
   with CMake on AlmaLinux, Alpine Linux, Arch Linux, Fedora, openSUSE, Ubuntu
   (amd64 and arm64), macOS (arm64), and Windows (amd64 and arm64). CMake builds
@@ -141,12 +143,16 @@ and on a daily schedule:
   CodeQL semantic code analysis for C++ on a weekly schedule.
 - [`.github/workflows/codespell.yml`](.github/workflows/codespell.yml):
   checks spelling in source files and documentation with codespell.
+- [`.github/workflows/cpplint.yml`](.github/workflows/cpplint.yml): enforces
+  Google C++ style with cpplint.
 - [`.github/workflows/docker.yml`](.github/workflows/docker.yml): builds the
   development environment Docker image (amd64 and arm64) on a weekly schedule.
 - [`.github/workflows/gersemi.yml`](.github/workflows/gersemi.yml): enforces
   CMake file formatting with gersemi.
 - [`.github/workflows/hadolint.yml`](.github/workflows/hadolint.yml): lints
   the Dockerfile with hadolint.
+- [`.github/workflows/iwyu.yml`](.github/workflows/iwyu.yml): checks include
+  hygiene with include-what-you-use.
 - [`.github/workflows/markdownlint.yml`](.github/workflows/markdownlint.yml):
   lints Markdown files with markdownlint.
 - [`.github/workflows/meson-format.yml`](.github/workflows/meson-format.yml):
@@ -250,7 +256,11 @@ The following linters and static analysis tools are enforced, with all warnings
 treated as errors in CI:
 
 - **clang-format**: code formatting enforced via [`.clang-format`](.clang-format)
-  (Google style with `PointerAlignment: Right`)
+  (Google style with `PointerAlignment: Right`) and
+  [`.github/workflows/clang-format.yml`](.github/workflows/clang-format.yml)
+- **include-what-you-use**: include hygiene checked via
+  [`.iwyu_mappings.imp`](.iwyu_mappings.imp) and
+  [`.github/workflows/iwyu.yml`](.github/workflows/iwyu.yml)
 - **clang-tidy**: static analysis via [`.clang-tidy`](.clang-tidy), enabling
   `bugprone-*`, `cert-*`, `clang-analyzer-*`, `cppcoreguidelines-*`,
   `google-*`, `performance-*`, `portability-*`, `readability-*`, and
