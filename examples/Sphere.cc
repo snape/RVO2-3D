@@ -72,8 +72,10 @@ void setupScenario(
     const float r = 100.0F * std::sin(static_cast<float>(i) / 10.0F);
 
     for (std::size_t j = 0U; static_cast<float>(j) < r / 2.5F; ++j) {
-      const float x = r * std::cos(static_cast<float>(j) * RVO3D_TWO_PI / (r / 2.5F));
-      const float y = r * std::sin(static_cast<float>(j) * RVO3D_TWO_PI / (r / 2.5F));
+      const float x =
+          r * std::cos(static_cast<float>(j) * RVO3D_TWO_PI / (r / 2.5F));
+      const float y =
+          r * std::sin(static_cast<float>(j) * RVO3D_TWO_PI / (r / 2.5F));
 
       sim->addAgent(RVO::Vector3(x, y, z));
       goals.push_back(-sim->getAgentPosition(sim->getNumAgents() - 1U));
