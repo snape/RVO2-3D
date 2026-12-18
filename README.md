@@ -84,7 +84,7 @@ available using OpenMP for efficient parallelization of the simulation.
 ![Bazel](https://github.com/snape/RVO2-3D/actions/workflows/bazel.yml/badge.svg?branch=main)
 ![CMake](https://github.com/snape/RVO2-3D/actions/workflows/cmake.yml/badge.svg?branch=main)
 ![Meson](https://github.com/snape/RVO2-3D/actions/workflows/meson.yml/badge.svg?branch=main)
-[![Codecov](https://codecov.io/gh/snape/RVO2-3D/graph/badge.svg)](https://codecov.io/gh/snape/RVO2-3D)
+[![Codecov](https://codecov.io/gh/snape/RVO2-3D/graph/badge.svg?branch=main)](https://codecov.io/gh/snape/RVO2-3D)
 
 <!-- REUSE-IgnoreStart -->
 SPDX-FileCopyrightText: 2008 University of North Carolina at Chapel Hill  
