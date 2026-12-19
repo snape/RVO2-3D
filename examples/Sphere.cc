@@ -84,7 +84,7 @@ void setupScenario(
 }
 
 #if RVO3D_OUTPUT_TIME_AND_POSITIONS
-void updateVisualization(RVO::RVOSimulator *sim) {
+void updateVisualization(const RVO::RVOSimulator *sim) {
   /* Output the current global time. */
   std::cout << sim->getGlobalTime();
 
@@ -93,10 +93,9 @@ void updateVisualization(RVO::RVOSimulator *sim) {
     std::cout << " " << sim->getAgentPosition(i);
   }
 
-  std::cout << std::endl;
+  std::cout << '\n';
 }
 #endif /* RVO3D_OUTPUT_TIME_AND_POSITIONS */
-} /* namespace */
 
 void setPreferredVelocities(RVO::RVOSimulator *sim,
                             const std::vector<RVO::Vector3> &goals) {
@@ -126,6 +125,7 @@ bool reachedGoal(const RVO::RVOSimulator *sim,
 
   return true;
 }
+} /* namespace */
 
 int main() {
   /* Create a new simulator instance. */

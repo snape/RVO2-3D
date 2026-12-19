@@ -216,7 +216,8 @@ bool linearProgram2(const std::vector<Plane> &planes, std::size_t planeNo,
       /* Result does not satisfy constraint i. Compute new optimal result.
        * Compute intersection line of plane i and plane planeNo.
        */
-      Vector3 crossProduct = cross(planes[i].normal, planes[planeNo].normal);
+      const Vector3 crossProduct =
+          cross(planes[i].normal, planes[planeNo].normal);
 
       if (absSq(crossProduct) <= RVO3D_EPSILON) {
         /* Planes planeNo and i are (almost) parallel, and plane i fully
