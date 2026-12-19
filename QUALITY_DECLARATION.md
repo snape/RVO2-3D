@@ -124,7 +124,7 @@ and on a daily schedule:
   verifies pinned GitHub Actions dependencies in
   [`.github/workflows/actions.lock`](.github/workflows/actions.lock).
 - [`.github/workflows/bazel.yml`](.github/workflows/bazel.yml): builds and tests
-  with Bazel on AlmaLinux, Arch Linux, Fedora, openSUSE, Ubuntu
+  with Bazel on AlmaLinux, Alpine Linux, Arch Linux, Fedora, openSUSE, Ubuntu
   (amd64 and arm64), macOS (arm64), and Windows (amd64 and arm64).
 - [`.github/workflows/buildifier.yml`](.github/workflows/buildifier.yml):
   enforces Bazel file formatting with buildifier.
@@ -140,7 +140,8 @@ and on a daily schedule:
   `ENABLE_INTERPROCEDURAL_OPTIMIZATION`, `ENABLE_OPENMP` (on Linux), and
   `WARNINGS_AS_ERRORS`.
 - [`.github/workflows/codeql.yml`](.github/workflows/codeql.yml): runs GitHub
-  CodeQL semantic code analysis for C++ on a weekly schedule.
+  CodeQL semantic code analysis for C++ on every push, pull request, and on
+  a weekly schedule.
 - [`.github/workflows/codespell.yml`](.github/workflows/codespell.yml):
   checks spelling in source files and documentation with codespell.
 - [`.github/workflows/coverage.yml`](.github/workflows/coverage.yml):
@@ -271,33 +272,54 @@ run in CI.
 
 ### Linters and Static Analysis [4.v]
 
-The following linters and static analysis tools are enforced, with all warnings
-treated as errors in CI:
+The following linters and formatters are enforced, with all warnings treated as
+errors in CI (except `yamllint` line-length warnings, since CI runs without
+`--strict`):
 
+- **actionlint**: workflow validation via
+  [`.github/workflows/actionlint.yml`](.github/workflows/actionlint.yml)
+- **buildifier**: Bazel file formatting via [`.buildifier.json`](.buildifier.json)
+  and [`.github/workflows/buildifier.yml`](.github/workflows/buildifier.yml)
+- **check-jsonschema**: JSON and YAML schema validation via
+  [`.github/workflows/check-jsonschema.yml`](.github/workflows/check-jsonschema.yml)
 - **clang-format**: code formatting enforced via [`.clang-format`](.clang-format)
   (Google style with `PointerAlignment: Right`) and
   [`.github/workflows/clang-format.yml`](.github/workflows/clang-format.yml)
-- **include-what-you-use**: include hygiene checked via
-  [`.iwyu_mappings.imp`](.iwyu_mappings.imp) and
-  [`.github/workflows/iwyu.yml`](.github/workflows/iwyu.yml)
 - **clang-tidy**: static analysis via [`.clang-tidy`](.clang-tidy), enabling
   `bugprone-*`, `cert-*`, `clang-analyzer-*`, `cppcoreguidelines-*`,
   `google-*`, `performance-*`, `portability-*`, `readability-*`, and
   `openmp-*` checks, with `WarningsAsErrors: '*'`
-- **cpplint**: Google C++ style enforcement via [`CPPLINT.cfg`](CPPLINT.cfg)
-- **buildifier**: Bazel file formatting via [`.buildifier.json`](.buildifier.json)
-- **gersemi**: CMake file formatting via [`.gersemirc`](.gersemirc) and
-  [`.github/workflows/gersemi.yml`](.github/workflows/gersemi.yml)
 - **CodeQL**: GitHub's semantic code analysis for C++ via
   [`.github/workflows/codeql.yml`](.github/workflows/codeql.yml)
+- **codespell**: spell checking via
+  [`.github/workflows/codespell.yml`](.github/workflows/codespell.yml)
 - **cppcheck**: static analysis with all checks enabled and suppressions
   configured via [`.cppcheck-suppressions.xml`](.cppcheck-suppressions.xml);
   results uploaded to GitHub Code Scanning as SARIF
+- **cpplint**: Google C++ style enforcement via [`CPPLINT.cfg`](CPPLINT.cfg)
+  and [`.github/workflows/cpplint.yml`](.github/workflows/cpplint.yml)
+- **gersemi**: CMake file formatting via [`.gersemirc`](.gersemirc) and
+  [`.github/workflows/gersemi.yml`](.github/workflows/gersemi.yml)
+- **hadolint**: Dockerfile linting via [`.hadolint.yaml`](.hadolint.yaml) and
+  [`.github/workflows/hadolint.yml`](.github/workflows/hadolint.yml)
+- **include-what-you-use**: include hygiene checked via
+  [`.iwyu_mappings.imp`](.iwyu_mappings.imp) and
+  [`.github/workflows/iwyu.yml`](.github/workflows/iwyu.yml)
 - **lizard**: cyclomatic complexity analysis via
   [`.github/workflows/lizard.yml`](.github/workflows/lizard.yml)
+- **markdownlint**: Markdown linting via
+  [`.github/workflows/markdownlint.yml`](.github/workflows/markdownlint.yml)
+- **meson format**: Meson build file formatting enforced via
+  [`.github/workflows/meson-format.yml`](.github/workflows/meson-format.yml)
 - **pre-commit hooks**: `codespell` (spell checking), `yamllint`, `actionlint`
-  (workflow validation), REUSE compliance, case-conflict detection, and
-  trailing-whitespace removal via [`.pre-commit-config.yaml`](.pre-commit-config.yaml)
+  (workflow validation), REUSE compliance, case-conflict, JSON, YAML, and
+  merge-conflict detection, end-of-file and trailing-whitespace normalization
+  via [`.pre-commit-config.yaml`](.pre-commit-config.yaml)
+- **validate-cff**: CFF schema validation via
+  [`.github/workflows/validate-cff.yml`](.github/workflows/validate-cff.yml)
+- **yamllint**: YAML file linting via
+  [`.github/workflows/yamllint.yml`](.github/workflows/yamllint.yml) and
+  [`.yamllint.yaml`](.yamllint.yaml)
 
 The following dynamic analysis tools are run against the test suite in CI:
 
