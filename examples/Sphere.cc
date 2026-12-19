@@ -114,7 +114,7 @@ void setPreferredVelocities(RVO::RVOSimulator *sim,
   }
 }
 
-bool reachedGoal(RVO::RVOSimulator *sim,
+bool reachedGoal(const RVO::RVOSimulator *sim,
                  const std::vector<RVO::Vector3> &goals) {
   /* Check if all agents have reached their goals. */
   for (std::size_t i = 0U; i < sim->getNumAgents(); ++i) {
